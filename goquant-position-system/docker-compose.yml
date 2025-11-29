@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: goquant-postgres
+    environment:
+      POSTGRES_DB: goquant_positions
+      POSTGRES_USER: goquant
+      POSTGRES_PASSWORD: goquant_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U goquant"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: goquant-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://goquant:goquant_password@postgres:5432/goquant_positions
+      RUST_LOG: info
+      RPC_URL: ${RPC_URL:-https://api.mainnet-beta.solana.com}
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    volumes:
+      - ./config:/app/config
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

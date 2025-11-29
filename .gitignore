@@ -1,0 +1,49 @@
+# Rust
+target/
+Cargo.lock
+**/*.rs.bk
+*.pdb
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# Anchor
+.anchor/
+test-ledger/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+config/local.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Database
+*.sql.backup
+*.dump
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Solana
+test-ledger/
+validator-keypair.json

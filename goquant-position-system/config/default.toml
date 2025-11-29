@@ -1,0 +1,28 @@
+[server]
+host = "0.0.0.0"
+port = 8080
+websocket_port = 9090
+
+[database]
+url = "postgres://goquant:goquant_password@localhost:5432/goquant_positions"
+max_connections = 10
+min_connections = 2
+
+[solana]
+rpc_url = "https://api.mainnet-beta.solana.com"
+ws_url = "wss://api.mainnet-beta.solana.com"
+commitment = "confirmed"
+
+[position]
+max_leverage = 20
+min_margin_ratio = 0.05
+liquidation_threshold = 0.03
+maintenance_margin = 0.04
+
+[monitoring]
+update_interval_ms = 1000
+price_feed_interval_ms = 500
+
+[logging]
+level = "info"
+format = "json"
